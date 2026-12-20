@@ -1,0 +1,10 @@
+[
+  {"name": "Garbage and recycling collection", "description": "Regular curbside collection of garbage and recycling for homes, public schools and public buildings."},
+  {"name": "Food scraps and yard waste composting", "description": "Curbside composting collection of food scraps and yard waste."},
+  {"name": "Street, sidewalk and vacant lot cleaning", "description": "Removing litter and debris from streets, sidewalks and vacant lots."},
+  {"name": "Snow and ice removal", "description": "Plowing and salting city streets during winter storms."},
+  {"name": "Graffiti removal", "description": "Residents can request removal of unwanted graffiti."},
+  {"name": "Illegal dumping enforcement", "description": "Residents can report illegal dumping."},
+  {"name": "Bulk and special waste disposal", "description": "Guidance and drop-off sites for bulk items and specially handled waste."},
+  {"name": "Sanitation complaints", "description": "Complaints about missed collections, dirty conditions and recycling or garbage problems, handled through 311."}
+]
