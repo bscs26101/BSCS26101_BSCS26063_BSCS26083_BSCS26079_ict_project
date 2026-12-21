@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSNY Street Cleaning Monitor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>Street Cleaning Monitoring System</h1>
+    <p><b>Institution:</b> New York City Department of Sanitation (DSNY)</p>
+    <div class="card">
+      <h2>The problem</h2>
+      <p>DSNY serves 59 community districts, and each one produces a different amount of waste and receives a different number of complaints. Staff need one place to see which districts need attention first and to track cleaning complaints until they are resolved.</p>
+      <p>This prototype combines DSNY's official June 2026 collection report with NYC 311 complaint counts to rank districts by priority, and lets staff log and update complaints.</p>
+      <a class="btn" href="login.html">Staff login</a>
+    </div>
+    <div class="card">
+      <h2>DSNY services</h2>
+      <ul class="services" id="services"><li>Loading...</li></ul>
+    </div>
+    <p class="note">Data sources: DSNY Monthly Curbside Collection report (June 2026) and NYC Open Data 311 Service Requests. See the documentation for details.</p>
+  </main>
+  <script src="js/auth.js"></script>
+  <script>
+    fetch("data/services.json")
+      .then(r => r.json())
+      .then(list => {
+        const ul = document.getElementById("services");
+        ul.innerHTML = "";
+        list.forEach(s => {
+          const li = document.createElement("li");
+          const b = document.createElement("b"); b.textContent = s.name;
+          li.appendChild(b); li.appendChild(document.createTextNode(": " + s.description));
+          ul.appendChild(li);
+        });
+      })
+      .catch(() => { document.getElementById("services").innerHTML = "<li>Could not load services. Open the site with Live Server.</li>"; });
+  </script>
+</body>
+</html>

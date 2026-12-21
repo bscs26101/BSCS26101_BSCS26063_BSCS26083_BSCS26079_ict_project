@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - DSNY Monitor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>Dashboard</h1>
+    <div class="cards">
+      <div class="stat"><div class="num" id="statComplaints">-</div><div class="label">311 sanitation requests (June 2026)</div></div>
+      <div class="stat"><div class="num" id="statPending">-</div><div class="label">Staff complaints not yet cleaned</div></div>
+      <div class="stat"><div class="num" id="statAreas">-</div><div class="label">Districts covered</div></div>
+    </div>
+    <div class="card">
+      <h2>Top 5 priority districts</h2>
+      <p class="note">Score (0-100) = 50% complaints (311 requests plus twice the staff complaints still open), 30% refuse tons, 20% low recycling rate. Each measure is compared with the highest district.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rank</th><th>District</th><th>Borough</th><th>Score</th><th>Complaints</th><th>Refuse tons</th><th>Recycling rate %</th></tr></thead>
+          <tbody id="priorityRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Sanitation requests by district (top 15)</h2>
+      <div class="chart-box"><canvas id="barChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Staff complaints by status</h2>
+      <div class="chart-box"><canvas id="pieChart"></canvas></div>
+      <p class="note" id="pieEmpty" style="display:none">No staff complaints yet. Add some on the Complaints page.</p>
+    </div>
+    <p class="note">Sources: DSNY Monthly Curbside Collection report (June 2026); NYC Open Data, 311 Service Requests (DSNY, June 2026).</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/priority.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Login - DSNY Monitor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>Staff login</h1>
+    <div class="card" style="max-width:420px">
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <button id="loginBtn">Log in</button>
+      <div id="message"></div>
+      <p class="note">Demo accounts for the presentation: supervisor / super123, officer / officer123, admin / admin123.</p>
+    </div>
+  </main>
+  <script src="js/auth.js"></script>
+  <script>
+    function tryLogin() {
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value;
+      if (login(u, p)) { window.location.href = "dashboard.html"; return; }
+      const m = document.getElementById("message");
+      m.className = "msg error"; m.textContent = "Wrong username or password.";
+    }
+    document.getElementById("loginBtn").addEventListener("click", tryLogin);
+    document.getElementById("password").addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
+  </script>
+</body>
+</html>

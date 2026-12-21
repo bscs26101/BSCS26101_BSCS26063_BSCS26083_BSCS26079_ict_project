@@ -1,0 +1,37 @@
+:root { --green:#1f6f5c; --light:#e8f3ef; --text:#222; --grey:#666; --line:#d5e3de; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--text); background:#f6faf8; line-height:1.5; }
+nav { background:var(--green); padding:12px 20px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+nav a { color:#fff; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+nav .spacer { flex:1; }
+nav .who { color:#cfe8e0; font-size:14px; }
+main { max-width:1000px; margin:0 auto; padding:20px; }
+h1 { color:var(--green); margin-top:10px; }
+h2 { color:var(--green); }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:16px; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; text-align:center; }
+.stat .num { font-size:28px; font-weight:bold; color:var(--green); }
+.stat .label { color:var(--grey); font-size:14px; }
+label { display:block; margin-top:10px; font-weight:bold; font-size:14px; }
+input, select, textarea { width:100%; padding:8px; margin-top:4px; border:1px solid #b9cdc6; border-radius:6px; font-size:15px; }
+button, .btn { background:var(--green); color:#fff; border:none; padding:9px 16px; border-radius:6px; font-size:15px; cursor:pointer; margin-top:12px; text-decoration:none; display:inline-block; }
+button:hover, .btn:hover { opacity:.9; }
+button.small { padding:5px 10px; font-size:13px; margin:2px; }
+button.secondary { background:#fff; color:var(--green); border:1px solid var(--green); }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th, td { border:1px solid var(--line); padding:8px; text-align:left; font-size:14px; }
+th { background:var(--green); color:#fff; }
+tr:nth-child(even) td { background:var(--light); }
+.msg { padding:10px; border-radius:6px; margin-top:10px; }
+.error { background:#fde8e8; color:#9b1c1c; }
+.ok { background:#e3f6ec; color:#14633d; }
+.status-Pending { color:#b45309; font-weight:bold; }
+.status-In-progress { color:#1d4ed8; font-weight:bold; }
+.status-Cleaned { color:#15803d; font-weight:bold; }
+.note { color:var(--grey); font-size:13px; }
+ul.services { padding-left:20px; }
+.chart-box { position:relative; height:320px; }
+@media (max-width:600px) { main { padding:12px; } }
